@@ -50,3 +50,34 @@
 - Consolidated the completed mobile UI refinements into a simplified release version label.
 - Installed version, version.json, and service-worker cache are aligned at 5.00.
 - Version label change only; app data and database schema are unchanged.
+
+
+## v5.00 — Real-world maintenance patch (version remains 5.00)
+- Annual Dashboard Actual Bills Paid groups bill records with matching names; expandable details show separate bill records and their recorded totals.
+- Debt Payoff hides archived/paid-off debts and their payment history by default; one toggle reveals them without changing active totals or projections.
+- Cash-flow forecast estimates future savings and investments from the previous three completed months; zero-contribution months are included and known future transfers take precedence.
+- Paycheck Plan inactive schedules are hidden by default behind a visibility toggle.
+- Paycheck schedules can be deleted after confirmation; actual linked Income transactions are preserved and unlinked.
+- App version remains 5.00; service-worker cache key updated to ensure this maintenance build refreshes.
+
+
+## v5.00 Maintenance Fix #6 — Inactive Bill Visibility
+- Added a Show/Hide Inactive Bills control in Bills & Financial Calendar.
+- Inactive schedules remain hidden by default and can be viewed, edited, reactivated, and inspected through historical occurrence/payment details.
+- Reactivation confirmation is shown and future occurrences resume without changing existing historical payments.
+- Inactive bills remain excluded from future obligations and retain historical payments.
+
+
+## v5.00 Maintenance Fix #7
+- Inactive bill history now shows only fully paid occurrences; unpaid, overdue, and partial occurrences are excluded from this history view only.
+- Bills can be deleted from active or inactive lists with a required confirmation prompt.
+- Deletion removes unpaid schedule occurrences and bill-related planning allocations; bill schedule records are retained as hidden history tombstones when needed so paid occurrences and linked actual transactions remain available to Annual Dashboard and transaction history.
+- Paid and partial-paid occurrence records and actual transactions are preserved.
+- Version remains 5.00; service-worker cache updated.
+
+
+## Maintenance Fix #8 — Paycheck allocation usability (Version 5.00)
+- Monthly Allocation now includes an Assign button.
+- Allocation picker includes current-month and future paycheck occurrences (including current-month deposits whose scheduled date has already passed), while excluding past months, cancelled, and not-deposited occurrences.
+- Envelope Assignments starts collapsed and can be expanded. Added filters by paycheck and allocation type. Existing Edit/Delete actions retained.
+- Allocation remains planning-only and does not create transactions or perform transfers.
