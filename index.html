@@ -427,7 +427,7 @@ body.storage-startup-blocked .app{pointer-events:none;user-select:none}
   .quickAdd{width:52px;height:52px;right:14px;bottom:calc(80px + var(--safe-bottom))}
 }
 
-  .annualBillAggregateDetails{border:1px solid var(--border);border-radius:10px;padding:9px 12px;margin:7px 0;}
+  .annualBillAggregateDetails{border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin:7px 0;}
   .annualBillAggregateDetails summary{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;}
   .annualBillAggregateDetails .annualExpenseRows{padding-top:6px;}
 
@@ -501,7 +501,7 @@ body.storage-startup-blocked .app{pointer-events:none;user-select:none}
   <div class="card"><div class="sectionhead"><h2>Expense breakdown</h2><span class="mini" id="annualExpenseNote"></span></div><div class="annualChartWrap"><canvas id="annualExpenseChart" class="chart"></canvas><div id="annualExpenseChartTip" class="chartTip"></div></div><div id="annualExpenseLegend" class="annualLegend"></div><div class="annualExpenseDetails section"><div class="sectionhead"><h3>Expenses vs bills</h3></div><div id="annualExpenseDetails"></div></div></div>
 </div>
 <div class="grid2 section">
-  <div class="card"><div class="sectionhead"><h2>Bills overview</h2></div><div class="sectionhead" style="margin-top:8px"><h3 id="annualPlannedBillsTitle">Planned bills</h3><span class="mini">Full-year scheduled obligations · current-year plan includes active bills only</span></div><div class="annualChartWrap"><canvas id="annualBillsChart" class="chart"></canvas><div id="annualBillsChartTip" class="chartTip"></div></div><div id="annualBillsLegend" class="annualLegend"></div><div class="divider" style="margin:18px 0;border-top:1px solid var(--border)"></div><div class="sectionhead"><h3 id="annualActualBillsTitle">Actual bills paid</h3><span class="mini">Recorded payments · including inactive bills</span></div><div class="annualChartWrap"><canvas id="annualActualBillsChart" class="chart"></canvas><div id="annualActualBillsChartTip" class="chartTip"></div></div><div id="annualActualBillsLegend" class="annualLegend"></div><div id="annualActualBillsDetails" class="section"></div></div>
+  <div class="card"><div class="sectionhead"><h2>Bills overview</h2></div><div class="sectionhead" style="margin-top:8px"><h3 id="annualPlannedBillsTitle">Planned bills</h3><span class="mini">Full-year scheduled obligations · current-year plan includes active bills only</span></div><div class="annualChartWrap"><canvas id="annualBillsChart" class="chart"></canvas><div id="annualBillsChartTip" class="chartTip"></div></div><div id="annualBillsLegend" class="annualLegend"></div><div class="divider" style="margin:18px 0;border-top:1px solid var(--line)"></div><div class="sectionhead"><h3 id="annualActualBillsTitle">Actual bills paid</h3><span class="mini">Recorded payments · including inactive bills</span></div><div class="annualChartWrap"><canvas id="annualActualBillsChart" class="chart"></canvas><div id="annualActualBillsChartTip" class="chartTip"></div></div><div id="annualActualBillsLegend" class="annualLegend"></div><div id="annualActualBillsDetails" class="section"></div></div>
   <div class="card"><div class="sectionhead"><h2>Debt overview</h2><button class="btn small" onclick="nav('debts')">Open debts</button></div><div id="annualDebtList"></div></div>
 </div>
 <div class="card section">
@@ -517,7 +517,7 @@ body.storage-startup-blocked .app{pointer-events:none;user-select:none}
 
 <section id="plan" class="page"><h1 class="title">Paycheck Plan</h1><div class="sub">Give every paycheck a job: bills, spending, savings, and debt.</div><div id="planCards" class="cards"></div>
 <div class="grid2"><div class="card"><div class="sectionhead"><h2>Paychecks</h2><button class="btn primary" onclick="openModal('paycheck')">+ Paycheck</button></div><div id="paychecks"></div></div><div class="card"><div class="sectionhead"><h2>Monthly allocation</h2><button class="btn primary" onclick="openModal('assignment')">Assign</button></div><div id="allocation"></div></div></div>
-<div class="card section"><div class="sectionhead"><h2>Envelope assignments</h2><div class="billRowActions"><button class="btn" data-assignment-toggle onclick="toggleAssignmentsList()">View assignments</button><button class="btn primary" onclick="openModal('assignment')">+ Assign money</button></div></div><div id="assignments"></div></div></section>
+<div class="card section envelopeAssignmentsCard"><div class="sectionhead envelopeAssignmentsHeader"><h2>Envelope assignments</h2><div class="billRowActions envelopeAssignmentActions"><button class="btn" data-assignment-toggle onclick="toggleAssignmentsList()">View assignments</button><button class="btn primary" onclick="openModal('assignment')">+ Assign money</button></div></div><div id="assignments"></div></div></section>
 
 <section id="transactions" class="page"><h1 class="title">Transactions</h1><div class="sub">Every actual inflow and outflow goes here. Bills appear here automatically when they are paid.</div><div class="card section"><div class="toolbar"><button class="btn primary" onclick="openModal('transaction')">+ Transaction</button><input id="txSearch" placeholder="Search" class="btn" style="flex:1;min-width:170px"><select id="txFilter" class="btn"><option value="all">All</option><option value="expense">Expenses</option><option value="bill">Bills</option><option value="income">Income</option><option value="savings">Savings</option><option value="investment">Investments</option></select></div><div class="tablewrap section"><table class="table"><thead><tr><th>Date</th><th>Description</th><th>Type</th><th>Category</th><th>Account</th><th>Amount</th><th>Source</th><th></th></tr></thead><tbody id="txTable"></tbody></table></div></div></section>
 
@@ -600,6 +600,23 @@ body.storage-startup-blocked .app{pointer-events:none;user-select:none}
 }
 </style>
 
+
+<style>
+@media(max-width:700px){
+  /* Category budget actions sit below the heading instead of competing for its width. */
+  .budgetCard .budgetCardHeader{display:flex;flex-direction:column;align-items:stretch;gap:8px}
+  .budgetCard .budgetCardHeading{width:100%;min-width:0;overflow-wrap:anywhere}
+  .budgetCard .budgetCardHeading .mini{white-space:normal;overflow-wrap:anywhere;line-height:1.35}
+  .budgetCard .budgetCardHeader .billRowActions{width:100%;justify-content:flex-end}
+  /* Paycheck plan: heading first, actions on their own flexible row. */
+  .envelopeAssignmentsHeader{display:flex;flex-direction:column;align-items:stretch;gap:12px}
+  .envelopeAssignmentsHeader>h2{min-width:0;width:100%;margin:0}
+  .envelopeAssignmentActions{width:100%;display:flex;flex-wrap:wrap;gap:8px}
+  .envelopeAssignmentActions .btn{flex:1 1 145px;min-width:0;white-space:normal}
+  /* Chart details remain anchored to the chart but can scroll vertically on touch. */
+  #cashTip{max-height:min(55vh,380px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;max-width:min(260px,calc(100vw - 52px))}
+}
+</style>
 </body></html>
 <style>
 /* v4.12.87: keep Annual Dashboard bill descriptions readable on narrow screens */
@@ -617,4 +634,17 @@ body.storage-startup-blocked .app{pointer-events:none;user-select:none}
     line-height:1.3;max-width:100%;overflow-wrap:anywhere;
   }
 }
+
+
+/* v5.00 maintenance: combined bill records dropdown (desktop + mobile) */
+.annualBillGroups{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:10px}
+.annualBillGroups>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;font-weight:650;background:var(--panel)}
+.annualBillGroups>summary::-webkit-details-marker{display:none}
+.annualBillGroups>summary:after{content:'⌄';font-size:18px;color:var(--muted);margin-left:auto}
+.annualBillGroups[open]>summary:after{content:'⌃'}
+.annualBillGroupsList{max-height:360px;overflow-y:auto;border-top:1px solid var(--line);padding:4px 12px;overscroll-behavior:contain}
+.annualBillAggregateDetails{padding:10px 2px;border-bottom:1px solid var(--line)}
+.annualBillAggregateDetails:last-child{border-bottom:0}
+.annualBillAggregateHead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.annualBillAggregateHead .mini{text-align:right}
 </style>

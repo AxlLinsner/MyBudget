@@ -81,3 +81,18 @@
 - Allocation picker includes current-month and future paycheck occurrences (including current-month deposits whose scheduled date has already passed), while excluding past months, cancelled, and not-deposited occurrences.
 - Envelope Assignments starts collapsed and can be expanded. Added filters by paycheck and allocation type. Existing Edit/Delete actions retained.
 - Allocation remains planning-only and does not create transactions or perform transfers.
+
+
+## v5.00 Maintenance Fix #9 — Responsive layout corrections
+- Annual Dashboard Actual Bills Paid combined bill records now appear inside one collapsed dropdown on desktop and mobile; expanding it reveals the grouped bill records and totals.
+- Mobile Category Budgets header now places edit/delete actions on a separate aligned row so category and active-since text are not obscured.
+- Mobile Paycheck Plan Envelope Assignments header stacks its action buttons beneath the heading and prevents horizontal clipping.
+- Mobile Dashboard 12-month cash-position detail popup has a vertically scrollable content area so all monthly figures can be read.
+- Desktop layout remains unchanged for the three mobile-only corrections; no financial calculations or stored data structures changed.
+- Application version remains 5.00.
+
+
+### Paid Bill Summary label update
+- Renamed the collapsible Actual Bills Paid dropdown from “View combined bill records” to “Paid Bill Summary” on desktop and mobile.
+- Preserved the existing grouped totals and “bill records combined” explanatory wording.
+- No aggregation or financial calculation changes.
