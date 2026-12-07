@@ -613,8 +613,10 @@ body.storage-startup-blocked .app{pointer-events:none;user-select:none}
   .envelopeAssignmentsHeader>h2{min-width:0;width:100%;margin:0}
   .envelopeAssignmentActions{width:100%;display:flex;flex-wrap:wrap;gap:8px}
   .envelopeAssignmentActions .btn{flex:1 1 145px;min-width:0;white-space:normal}
-  /* Chart details remain anchored to the chart but can scroll vertically on touch. */
-  #cashTip{max-height:min(55vh,380px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;max-width:min(260px,calc(100vw - 52px))}
+  /* Keep the cash-position detail popup inside the chart card and scroll its contents. */
+  #cashTip{box-sizing:border-box;max-height:180px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;scrollbar-width:thin;max-width:min(260px,calc(100vw - 52px))}
+  #cashTip::-webkit-scrollbar{width:5px}
+  #cashTip::-webkit-scrollbar-thumb{background:var(--muted);border-radius:8px}
 }
 </style>
 </body></html>

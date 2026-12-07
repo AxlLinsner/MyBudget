@@ -96,3 +96,11 @@
 - Renamed the collapsible Actual Bills Paid dropdown from “View combined bill records” to “Paid Bill Summary” on desktop and mobile.
 - Preserved the existing grouped totals and “bill records combined” explanatory wording.
 - No aggregation or financial calculation changes.
+
+
+## v5.00 Maintenance Fix #10 — Cash-position detail scrolling correction
+- Corrected the Dashboard 12-month cash-position tooltip: its content is constrained to a compact maximum height and vertically scrollable on mobile.
+- Kept the tooltip anchored within the chart area so the Available/Shortfall row remains reachable without scrolling the page or losing the selected month.
+- Kept the close control accessible while scrolling.
+- No chart calculations, financial data, desktop layouts, or stored data structures changed.
+- Application version remains 5.00; service-worker cache key updated.
